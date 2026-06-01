@@ -30,27 +30,27 @@ int main() {
         list1.push_back(Triangle({0,0}, {0,4}, {3,0})); 
         list1.push_back(Triangle({0,0}, {0,6}, {8,0})); 
 
-        std::cout << "--- Початковий список ---\n";
+        std::cout << "Initial list\n";
         for (auto& t : list1) { std::cout << t << "\n"; }
 
         list1.sort();
         
-        std::cout << "\n--- Після сортування за площею ---\n";
+        std::cout << "\nAfter sorting by area\n";
         for (auto& t : list1) { std::cout << t << "\n"; }
 
-        std::cout << "\n--- Витягуємо трикутники з периметром [10, 15] ---\n";
+        std::cout << "\nWe draw triangles with perimeter [10, 15]\n";
         List<Triangle> list2 = extractTrianglesByPerimeter(list1, 10, 15);
 
-        std::cout << "\n--- Перший список (залишок) ---\n";
+        std::cout << "\nThe first list\n";
         for (auto& t : list1) { std::cout << t << "\n"; }
 
-        std::cout << "\n--- Другий список (відфільтрований) ---\n";
+        std::cout << "\nThe second list\n";
         for (auto& t : list2) { std::cout << t << "\n"; }
 
     } catch (const MyException& e) {
-        std::cerr << "Помилка програми: " << e.what() << '\n';
+        std::cerr << "Error: " << e.what() << '\n';
     } catch (const std::exception& e) {
-        std::cerr << "Стандартна помилка: " << e.what() << '\n';
+        std::cerr << "Standart error: " << e.what() << '\n';
     }
     return 0;
 }

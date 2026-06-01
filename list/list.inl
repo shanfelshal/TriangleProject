@@ -45,7 +45,6 @@ List<T>::~List() {
 
 template <typename T>
 List<T>::List(const List& other) : head(nullptr), tail(nullptr), sz(0) {
-    std::cout << "[Спрацював конструктор копіювання]\n";
     for (Node* curr = other.head; curr != nullptr; curr = curr->next) {
         push_back(curr->data);
     }
@@ -53,14 +52,12 @@ List<T>::List(const List& other) : head(nullptr), tail(nullptr), sz(0) {
 
 template <typename T>
 List<T>::List(List&& other) noexcept : head(other.head), tail(other.tail), sz(other.sz) {
-    std::cout << "[Спрацював constructor переміщення]\n";
     other.head = other.tail = nullptr;
     other.sz = 0;
 }
 
 template <typename T>
 List<T>& List<T>::operator=(const List& other) {
-    std::cout << "[Спрацював оператор присвоєння копіюванням]\n";
     if (this == &other) return *this;
     clear();
     for (Node* curr = other.head; curr != nullptr; curr = curr->next) {
@@ -71,7 +68,6 @@ List<T>& List<T>::operator=(const List& other) {
 
 template <typename T>
 List<T>& List<T>::operator=(List&& other) noexcept {
-    std::cout << "[Спрацював оператор присвоєння переміщенням]\n";
     if (this == &other) return *this;
     clear();
     head = other.head; tail = other.tail; sz = other.sz;
